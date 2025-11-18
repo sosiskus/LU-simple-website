@@ -1,0 +1,390 @@
+/* div {
+    outline: 1px solid red;
+} */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: rgb(25 25 25);
+    opacity: 0.9;
+    color: #fff;
+    padding: 0.5em 1em;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+}
+
+nav ul {
+    /* removes dots from list */
+    list-style: none;
+}
+
+nav ul li {
+    display: inline;
+    margin-left: 2em;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Burger Menu */
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.burger-menu div {
+    background-color: #fff;
+    height: 0.2em;
+    width: 1.55em;
+}
+
+.welcome {
+    background: #007BFF;
+    color: white;
+    padding: 5em 2em 3em 2em;
+    text-align: center;
+}
+
+.welcome h1 {
+    font-size: 2em;
+}
+
+.welcome span {
+    font-size: 1.2em;
+    position: relative;
+    /* Make so text doesnt wrap randomly */
+    display: inline-block;
+    /* Add space around the text, so line not stick to the text*/
+    padding: 0 1em;
+}
+
+.quote {
+    color: #fff;
+
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+.btn {
+    background-color: #fff;
+    color: #333;
+    padding: 0.5em 1em;
+    text-decoration: none;
+    border-radius: 0.5em;
+    margin-top: 5em;
+
+    /* change properties smoothly with given duration */
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: rgb(200 200 200);
+}
+
+.about,
+.projects,
+.contact,
+.socials {
+    padding: 2em;
+    text-align: center;
+
+    /* Slight shadow and the bottom*/
+    box-shadow: 0 5px 8px -8px rgba(0, 0, 0, 0.2);
+}
+
+.about {
+    max-width: 50em;
+    margin: 0 auto;
+}
+
+.about p:last-child {
+    font-weight: bold;
+    margin-top: 2em;
+}
+
+h2 {
+    color: black;
+}
+
+.about p {
+    color: black;
+    margin-top: 1em;
+}
+
+.project-list {
+    display: flex;
+    /* how the browser distributes space between and around content */
+    justify-content: space-around;
+    /* flex items can wrap onto multiple lines */
+    flex-wrap: wrap;
+    /* Ensure all cards stretch to the same height */
+    align-items: stretch;
+}
+
+.project {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    padding: 1.2em;
+    margin: 1em;
+    margin-top: 2em;
+    width: 17em;
+    border-radius: 0.5em;
+    position: relative;
+
+    display: flex;
+    /* Stack element verticaly */
+    flex-direction: column;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project p {
+    font-size: 0.9em;
+    color: black;
+    margin-bottom: 1em;
+    margin-top: 0.5em;
+}
+
+.project a {
+    color: #007BFF;
+    text-decoration: none;
+
+    /* Push the link to the bottom */
+    margin-top: auto;
+    /* Align the link to the center */
+    align-self: center;
+}
+
+.project h3 {
+    font-size: 1.2em;
+    margin-bottom: 0.5em;
+}
+
+.project .btn {
+    background-color: #ccc;
+
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.project .btn:hover {
+    background-color: #007BFF;
+    color: white;
+}
+
+
+.project-list .disabled {
+    opacity: 0.5;
+    /* Disable all a tag properties */
+    pointer-events: none;
+    cursor: default;
+    text-decoration: none;
+    color: black;
+}
+
+.project:hover {
+    /* Slightly lift the card */
+    transform: translateY(-10px);
+    box-shadow: 0 0 16px rgba(0, 0, 0, 0.4);
+}
+
+.project-image {
+    max-width: 100%;
+    border-radius: 0.5em;
+}
+
+
+/* General Styles */
+#contact {
+    width: 35em;
+    height: auto;
+    margin: 5em auto;
+    /* Center the form 5em from the top*/
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+}
+
+label {
+    font-size: 0.8em;
+    font-weight: 400;
+    color: #555;
+    margin-bottom: 0;
+
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    margin-top: 0;
+    padding: 0.75em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+#error-message {
+    color: #dc3545;
+    font-weight: bold;
+    margin-top: 0.2em;
+}
+
+textarea {
+    /* Allow only vertical resize */
+    resize: vertical;
+    min-height: 10em;
+}
+
+button.btn {
+    padding: 0.5em 1em;
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    border-radius: 0.5em;
+    font-size: 1em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+button.btn:hover {
+    background-color: #007BFF;
+    box-shadow: 0 4px 6px rgba(1, 55, 112, 0.3);
+}
+
+#contact a {
+    color: #007BFF;
+    text-decoration: none;
+}
+
+#contact a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.socials {
+    display: none;
+}
+
+/* Table Styles */
+table {
+    width: 35em;
+    margin: 2em auto;
+    /* Center the form 2em from the top, and equaly from lefrt and right*/
+
+    /* Cells share one border */
+    border-collapse: collapse;
+
+    background: #f9f9f9;
+    border-radius: 0.5em;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+th,
+td {
+    padding: 1em;
+    border-left: 1px solid #000000;
+}
+
+/* remove border on first left cells */
+th:first-child,
+td:first-child {
+    border-left: none;
+}
+
+th {
+    background: #007BFF;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+td a {
+    color: #007BFF;
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: color 0.3s;
+}
+
+td a:hover {
+    color: #003f83;
+}
+
+footer {
+    text-align: center;
+    padding: 0.7em;
+    background-color: #333;
+    color: #fff;
+}
+
+/* media query forr responsive design */
+@media (max-width: 650px) {
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background-color: #333;
+        position: absolute;
+        top: 3em;
+        right: 1em;
+        width: 8em;
+        padding: 1em;
+        border-radius: 0.8em;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    #contact {
+        width: auto;
+    }
+
+    table {
+        width: 100%;
+    }
+}

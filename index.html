@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="projects.js"></script>
+    <script src="socilasToggle.js"></script>
+    <script src="projectsLoader.js"></script>
+    <script src="validation.js"></script>
+
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="name"><strong>Nikita Klepikovs</strong></div>
+            <div class="burger-menu" id="burger-menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <ul id="nav-menu">
+                <li><a href="#about"><strong>About</strong></a></li>
+                <li><a href="#projects"><strong>Projects</strong></a></li>
+                <li><a href="#contact"><strong>Contact</strong></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="welcome">
+        <h1><b>Welcome to my Portfolio</b></h1>
+        <div class="quote">
+            <span>I'm a Programmer</span>
+            <span>Tech Startup Founder</span>
+            <span>LED Controller Developer</span>
+        </div>
+        <a href="#projects" class="btn"><strong>View Projects</strong></a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>I'm a young, ambitious developer skilled in C++, Go, SQL, and C. You can see some of my work on my GitHub,
+            where I’ve posted personal projects, like a flexible DNS resolver library, an automated game checker for
+            Dead by Daylight using OpenCV, and contributions to smaller projects.</p>
+        <p>Currently, I’m working on a startup called FoViBalT, where we’re developing a universal LED strip controller.
+            I work on embedded and backend development and created a feature that automatically detects LED types and
+            counts them directly from the controller, making setup easier for users.</p>
+        <p><i>I am passionate about technology, a fast learner, and ready to handle different challenges.</i></p>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Projects</h2>
+        <!-- To be filled with JS -->
+        <div id="project-list" class="project-list"></div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+        <form id="contact-form" action="https://www.w3schools.com/action_page.php" method="POST">
+            <label for="name">Your Name and Surname:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Your Email:</label>
+            <input type="text" id="email" name="email" required>
+
+            <label for="message">Your Message:</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <div id="error-message"></div>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+        <p>or contact me via <a id="social-network-toggle">one of my social networks</a></p>
+    </section>
+
+    <section id="socials" class="socials">
+        <h2>Social Networks</h2>
+        <table>
+            <tr>
+                <th>GitHub</th>
+                <th>LinkedIn</th>
+                <th>Telegram</th>
+                <th>Slack</th>
+            <tr>
+                <td><a href="https://github.com/sosiskus" target="_blank">GitHub</a></td>
+                <td><a href="https://www.linkedin.com/in/nikita-klepikovs-69072126a/" target="_blank">LinkedIn</a></td>
+                <td><a href="https://t.me/German23orn" target="_blank">Telegram</a></td>
+                <td><a href="https://lubi8.slack.com/team/U07TKPZKZGF" target="_blank">Slack</a></td>
+            </tr>
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 My Portfolio. All Rights Reserved.</p>
+    </footer>
+
+
+</body>
+
+</html>
